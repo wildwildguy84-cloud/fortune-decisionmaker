@@ -149,7 +149,6 @@ h1 .q{color:var(--lav-deep)}
 .tcard .lab{position:absolute;left:0;right:0;bottom:0;padding:11px 10px 13px;text-align:center;
   color:#FFF9F3;font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.01em;
   word-break:keep-all;text-shadow:0 1px 8px rgba(40,28,56,.6)}
-.tcard .lab small{display:block;font-size:10px;font-weight:600;letter-spacing:.06em;opacity:.82;margin-top:3px}
 .tcard.tapped{animation:tapOut .32s ease forwards}
 .qhint{flex:0 0 auto;text-align:center;font-size:11px;color:var(--ink-mute);letter-spacing:.04em;padding-bottom:2px}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
@@ -672,7 +671,7 @@ function renderQ(){
     b.setAttribute("aria-label", o.label);
     b.innerHTML = '<img src="assets/' + o.art + '.webp" alt="' + o.label + ' 타로카드" width="560" height="840">' +
       '<span class="veil"></span>' +
-      '<span class="lab">' + o.label + '<small>' + (side === "a" ? '머무는 쪽' : '나아가는 쪽') + '</small></span>';
+      '<span class="lab">' + o.label + '</span>';
     b.addEventListener("click", function(){ pick(side, b); });
     box.appendChild(b);
   });
