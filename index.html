@@ -790,23 +790,63 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2000);
 }
+const SHARE_TOAST_COPIED = "결과를 복사했어요. 붙여넣어 공유해 보세요";
+let shareBusy = false;
 $("btn-share").addEventListener("click", function(){
+  if (shareBusy) return;
   const r = compute(state.mood, state.person, state.picks);
-  const res = RESULTS[r.result];
-  const text = "나의 운세는? — " + res.em + " " + res.name + " · 행운의 색 " +
-    COLORS[r.color].name + " · 행운의 토템 " + ANIMALS[r.animal].name;
+  const res = RESULTS[r.result], col = COLORS[r.color], ani = ANIMALS[r.animal];
+
+  /* 공유 창이 뜨기 전에 기록한다 (공유 창이 페이지를 가려도 keepalive로 전송됨) */
+  track("share", {
+    question_id:"share",
+    choice_text: res.name + " / " + col.name + " / " + ani.name,
+    result_key:"r" + (r.result + 1),
+    meta:{ result: res.name, animal: ani.name, color: col.name }
+  });
+
+  const text = "[나의 운세는? ✨]\n오늘 밤 꿈이 건네준 나의 운세:\n" +
+    "• " + res.em + " " + res.name + " (행운 " + res.lucky + "% · 행복 " + res.happy + "%)\n" +
+    "• 🎨 행운의 색: " + col.name + "\n" +
+    "• 🐾 행운의 동물 토템: " + ani.name + "\n\n" +
+    "너의 오늘 밤 꿈 운세와 토템은 뭐야?";
   const url = location.origin + location.pathname;
-  if (navigator.share) {
-    navigator.share({ title:"나의 운세는?", text:text, url:url }).catch(function(){});
-    return;
-  }
-  const fallback = function(){
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text + " " + url).then(function(){ toast("결과를 복사했어요"); },
-        function(){ toast("주소창의 링크를 복사해 주세요"); });
-    } else { toast("주소창의 링크를 복사해 주세요"); }
+
+  /* 클립보드 복사 — 최신 API 실패·미지원이면 textarea 방식으로 한 번 더 시도 */
+  const legacyCopy = function(value){
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = value; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(ok ? SHARE_TOAST_COPIED : "주소창의 링크를 복사해 주세요");
+    } catch(e){ toast("주소창의 링크를 복사해 주세요"); }
   };
-  fallback();
+  const copyFallback = function(){
+    const value = text + "\n" + url;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(function(){ toast(SHARE_TOAST_COPIED); },
+        function(){ legacyCopy(value); });
+    } else { legacyCopy(value); }
+  };
+
+  if (!navigator.share) { copyFallback(); return; }
+
+  /* 공유 창: 성공·취소는 그대로 두고, 그 밖의 실패(권한·미지원)는 복사로 넘긴다 */
+  shareBusy = true;
+  let p;
+  try {
+    p = navigator.share({ title:"나의 운세는? — 오늘 밤 꿈 운세", text:text, url:url });
+  } catch(e){ shareBusy = false; copyFallback(); return; }
+  Promise.resolve(p).then(function(){
+    shareBusy = false;
+  }, function(err){
+    shareBusy = false;
+    if (err && err.name === "AbortError") return;
+    copyFallback();
+  });
 });
 
 /* 결과 화면의 카드가 넘치는지 확인용 (검증 스크립트에서 사용) */
