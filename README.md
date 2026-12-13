@@ -17,19 +17,25 @@ fortune-game/
   assets/
     cover.webp               표지 (820×820)
     og-cover.png             OG 커버 1200×630 (표지 아트 + 국문 타이포 합성)
+    og-r/r1-…~r5-beluga.png  결과별 OG 썸네일 35장 = 5가지 운세 × 7가지 토템 (1200×630, 115~145KB)
     bg-q1~q7.webp            질문 배경 (800×1200)
     card-q1-a/b ~ q7-a/b     선택지 타로카드 (560×840, 2:3)
     res-1~5.webp             결과 상징 (620×620)
     animal-0~6.webp          동물 토템 (620×620)
+  r/
+    r1-capybara.html ~       결과별 정적 공유 페이지 35개 — og:* 메타만 담고 사람이 열면 ../ 로 넘긴다
   src/
     prompts.tsv              일러스트 33장 프롬프트(경로 + 영문 프롬프트)
     gen_images.py            `images` CLI 병렬 생성 (5워커, 이미 있으면 skip)
     process_assets.py        리사이즈·크롭 → WebP 경량화 + OG 커버 합성
     make_og.py               OG 커버만 다시 만들 때
+    make_og_results.py       결과별 OG 썸네일 35장 생성 (PIL, --인자로 일부만)
+    gen_result_pages.py      r/*.html 35개 생성
     verify_paths.py          2,560경로 파이썬 독립 검산
     verify_fortune_lines.py  20종 한 줄 운세 실브라우저 검산(승인 문안과 대조)
-    browser_test.py          Playwright 실브라우저 검수(390×844·360×640) + 스크린샷
+    browser_test.py          Playwright 실브라우저 검수(390×844·360×640) + 스크린샷 + 자산 105개 200 확인
     verify_share.py          공유 버튼 5경로 검산(share 전송·성공·취소·실패 폴백·클립보드 없음)
+    verify_og.py             결과별 OG 썸네일·공유 페이지 35쌍 검수(메타·리다이렉트·이미지 200)
     live_verify_share.py     라이브 사이트에서 실제 클릭 → Supabase game_events 적재까지 대조
   evidence/                  스크린샷 + verify-report.json
 ```
@@ -90,13 +96,25 @@ export LD_LIBRARY_PATH=/workspace/work/libs/usr/lib/x86_64-linux-gnu:/workspace/
 이벤트: `start` · `mood_select` · `person_select` · `answer`(q1~q7) · `result` · `share` · `restart`
 
 `share`(버튼 클릭)는 공유 창을 열기 전에 기록한다. `result_key` = `r1`~`r5`,
-`choice_text` = `결과명 / 색 이름 / 동물 이름`, `meta` = `{result, color, animal}`.
+`choice_text` = `결과명 / 색 이름 / 동물 이름`, `meta` = `{result, color, animal, share_url}`.
 `navigator.share` 성공·취소(AbortError)는 그대로 두고, 그 밖의 실패와 API 미지원은
 클립보드 복사(`execCommand` 폴백 포함) + 토스트로 넘긴다.
+
+공유 문구는 OS가 `title`과 `text`를 이어 붙이기 때문에 `text`에 제목 줄을 넣지 않는다
+(`title: "나의 운세는?"`, `text`는 `오늘 밤 꿈이 건네준 나의 운세:` 로 시작).
+클립보드 복사 경로에만 제목이 없으므로 `[나의 운세는? ✨]` 첫 줄을 붙인다.
+공유 주소는 결과·토템별 정적 페이지 `https://fortune.decisionmaker.kr/r/r{결과}-{토템}.html`
+(`sharePageUrl()`)라 카톡 미리보기에 그 결과의 OG 썸네일이 붙는다.
 
 ## 배포 상태 / 재배포
 
 1. `index.html`의 `og:url` · `og:image` · `twitter:image` · `canonical`은 `https://fortune.decisionmaker.kr/` 로 맞춰져 있다.
 2. AdSense 슬롯 ID `2565528432` — 이 계정의 실제 단위인지 한 번 더 확인.
-3. 수정 후 재배포: 원격 브라우저(저장된 GitHub 세션)로 `https://github.com/wildwildguy84-cloud/fortune-decisionmaker/upload/main` 에 `index.html`을 올려 커밋하면 GitHub Pages가 자동 배포한다(라이브 반영 보통 20초~1분, HTML 캐시 최대 10분).
-4. 배포 후 `https://fortune.decisionmaker.kr/` 에서 파일 크기 일치와 실제 1회 플레이로 `오늘의 한 줄 운세`를 확인한다.
+3. 수정 후 재배포: 원격 브라우저(저장된 GitHub 세션)로 `https://github.com/wildwildguy84-cloud/fortune-decisionmaker/upload/main` 에 `index.html`을 올려 커밋하면 GitHub Pages가 자동 배포한다(라이브 반영 보통 20초~1분, HTML 캐시 최대 10분). 결과별 썸네일·공유 페이지를 바꿀 때는 `assets/og-r/`(35장)와 `r/`(35개)를 같은 방식으로 올린다.
+4. 배포 후 `https://fortune.decisionmaker.kr/` 에서 파일 크기 일치와 실제 1회 플레이로 `오늘의 한 줄 운세`를 확인하고, `https://fortune.decisionmaker.kr/r/r3-capybara.html` 이 200 + OG 메타를 내려주며 브라우저에서는 첫 화면으로 넘어가는지 본다.
+
+```bash
+python3 fortune-game/src/make_og_results.py    # 썸네일 35장
+python3 fortune-game/src/gen_result_pages.py   # 공유 페이지 35개
+python3 fortune-game/src/verify_og.py          # 35쌍 검수(로컬 서버 + 실브라우저 리다이렉트)
+```

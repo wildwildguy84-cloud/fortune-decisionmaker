@@ -509,19 +509,19 @@ const COLORS = [
 ];
 
 const ANIMALS = [
-  { art:'animal-0', name:'카피바라', key:'평온과 공존',
+  { art:'animal-0', name:'카피바라', slug:'capybara', key:'평온과 공존',
     mean:'카피바라는 싸우지 않고도 제자리를 지킵니다. 오늘은 애쓰지 않아도 당신 편이 되어 줄 사람과 공간이 가까이에 있습니다.' },
-  { art:'animal-1', name:'낙타', key:'끈기와 인내',
+  { art:'animal-1', name:'낙타', slug:'camel', key:'끈기와 인내',
     mean:'낙타는 물 한 모금으로 사막을 건넙니다. 지금은 속도보다 버티는 힘이 답이 되는 때입니다. 오늘의 한 걸음이 내일의 우물이 됩니다.' },
-  { art:'animal-2', name:'코끼리', key:'강인함과 기억',
+  { art:'animal-2', name:'코끼리', slug:'elephant', key:'강인함과 기억',
     mean:'코끼리는 지나온 길을 잊지 않습니다. 당신이 쌓아 온 것들은 아무도 지워 버릴 수 없습니다. 오늘은 그 기억을 믿고 한 번 밀어붙여 보세요.' },
-  { art:'animal-3', name:'갈라파고스 거북이', key:'지혜와 장수',
+  { art:'animal-3', name:'갈라파고스 거북이', slug:'tortoise', key:'지혜와 장수',
     mean:'백 년을 걷는 거북이는 서두르지 않습니다. 늦은 것 같아도 당신의 속도는 맞는 속도입니다. 오늘의 결정은 하루쯤 미뤄도 됩니다.' },
-  { art:'animal-4', name:'고양이', key:'직관과 자유',
+  { art:'animal-4', name:'고양이', slug:'cat', key:'직관과 자유',
     mean:'고양이는 설명하지 않고도 옳은 자리를 찾습니다. 이유를 다 대지 못해도 당신의 느낌이 이미 답을 알고 있습니다. 오늘은 그 느낌을 먼저 믿어 보세요.' },
-  { art:'animal-5', name:'게코 도마뱀', key:'회복과 적응',
+  { art:'animal-5', name:'게코 도마뱀', slug:'gecko', key:'회복과 적응',
     mean:'게코는 미끄러운 벽에서도 다시 붙습니다. 흔들린 자리에서 다시 시작할 힘이 당신에게 있습니다. 오늘 한 번 더 붙어 보면 됩니다.' },
-  { art:'animal-6', name:'벨루가', key:'믿음과 소통',
+  { art:'animal-6', name:'벨루가', slug:'beluga', key:'믿음과 소통',
     mean:'벨루가는 소리로 길을 찾습니다. 혼자 삼키지 말고 한 사람에게 말해 보세요. 오늘의 답은 대화 속에 있습니다.' }
 ];
 
@@ -802,15 +802,19 @@ $("btn-share").addEventListener("click", function(){
     question_id:"share",
     choice_text: res.name + " / " + col.name + " / " + ani.name,
     result_key:"r" + (r.result + 1),
-    meta:{ result: res.name, animal: ani.name, color: col.name }
+    meta:{ result: res.name, animal: ani.name, color: col.name,
+           share_url: sharePageUrl(r) }
   });
 
-  const text = "[나의 운세는? ✨]\n오늘 밤 꿈이 건네준 나의 운세:\n" +
+  /* 공유 문구 — navigator.share는 title과 text를 이어 붙이므로 제목 줄을 text에 넣지 않는다 */
+  const body = "오늘 밤 꿈이 건네준 나의 운세:\n" +
     "• " + res.em + " " + res.name + " (행운 " + res.lucky + "% · 행복 " + res.happy + "%)\n" +
     "• 🎨 행운의 색: " + col.name + "\n" +
     "• 🐾 행운의 동물 토템: " + ani.name + "\n\n" +
     "너의 오늘 밤 꿈 운세와 토템은 뭐야?";
-  const url = location.origin + location.pathname;
+  const header = "[나의 운세는? ✨]\n";
+  /* 결과별 OG 썸네일이 붙은 정적 주소 — 클릭하면 첫 화면으로 넘어간다 */
+  const url = sharePageUrl(r);
 
   /* 클립보드 복사 — 최신 API 실패·미지원이면 textarea 방식으로 한 번 더 시도 */
   const legacyCopy = function(value){
@@ -825,7 +829,7 @@ $("btn-share").addEventListener("click", function(){
     } catch(e){ toast("주소창의 링크를 복사해 주세요"); }
   };
   const copyFallback = function(){
-    const value = text + "\n" + url;
+    const value = header + body + "\n" + url;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(value).then(function(){ toast(SHARE_TOAST_COPIED); },
         function(){ legacyCopy(value); });
@@ -838,7 +842,7 @@ $("btn-share").addEventListener("click", function(){
   shareBusy = true;
   let p;
   try {
-    p = navigator.share({ title:"나의 운세는? — 오늘 밤 꿈 운세", text:text, url:url });
+    p = navigator.share({ title:"나의 운세는?", text:body, url:url });
   } catch(e){ shareBusy = false; copyFallback(); return; }
   Promise.resolve(p).then(function(){
     shareBusy = false;
@@ -848,6 +852,12 @@ $("btn-share").addEventListener("click", function(){
     copyFallback();
   });
 });
+
+/* 공유 주소 — 결과·토템별 정적 페이지(OG 썸네일 전용) */
+function sharePageUrl(r){
+  const baseDir = location.pathname.replace(/[^\/]*$/, "");
+  return location.origin + baseDir + "r/r" + (r.result + 1) + "-" + ANIMALS[r.animal].slug + ".html";
+}
 
 /* 결과 화면의 카드가 넘치는지 확인용 (검증 스크립트에서 사용) */
 window.__fortuneReady = true;
