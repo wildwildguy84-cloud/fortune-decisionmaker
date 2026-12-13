@@ -457,20 +457,44 @@ const DREAM_ORD = ['첫 번째 꿈', '두 번째 꿈', '세 번째 꿈', '네 �
 
 const RESULTS = [
   { art:'res-1', em:'🌿', name:'온전한 행복', tagline:'행복한 당신, 행운은 필요 없어요!',
-    happy:100, lucky:0,
-    line:'오늘은 새로 무언가를 얻기보다, 이미 가진 것을 한 번 더 누려도 좋은 날입니다.' },
+    happy:100, lucky:0 },
   { art:'res-2', em:'☀️', name:'따뜻한 여유', tagline:'평온한 하루 끝에 작은 기쁨이 슬쩍 찾아와요.',
-    happy:75, lucky:25,
-    line:'작은 기쁨이 문을 두드립니다. 늘 가던 길에서 한 번만 고개를 돌려 보세요.' },
+    happy:75, lucky:25 },
   { art:'res-3', em:'⚖️', name:'절묘한 균형', tagline:'지킬 줄도, 던질 줄도 아는 완벽한 타이밍!',
-    happy:50, lucky:50,
-    line:'잡을 것과 놓을 것이 반반인 날입니다. 오늘은 고르는 데 시간을 써도 손해가 없습니다.' },
+    happy:50, lucky:50 },
   { art:'res-4', em:'✨', name:'설레는 도약', tagline:'익숙한 길 너머에서 반짝이는 기회가 손짓해요.',
-    happy:25, lucky:75,
-    line:'익숙한 길 너머에서 기회가 손짓합니다. 오늘의 한 번이 다음 계절을 바꿉니다.' },
+    happy:25, lucky:75 },
   { art:'res-5', em:'🔥', name:'거침없는 행운', tagline:'행운은 도전하는 사람의 몫입니다. 쟁취할 시간이에요!',
-    happy:0, lucky:100,
-    line:'지금은 멈추면 아까운 때입니다. 오래 벼려 둔 것을 오늘 꺼내 놓으세요.' }
+    happy:0, lucky:100 }
+];
+
+/* 오늘의 한 줄 운세 — 결과 5종 × 기분 4종(0:상쾌함, 1:평온함, 2:두근거림, 3:조금 지침) = 20종 */
+const FORTUNE_LINES = [
+  /* 결과 0 · 🌿 온전한 행복 */
+  ['컨디션 좋은 날엔 괜히 새 판 벌이지 마세요. 지금 가진 것만 잘 굴려도 충분합니다.',
+   '아무 일도 안 생기는 평범한 하루가 실은 제일 큰 복입니다. 오늘은 그저 편히 쉬세요.',
+   '설레는 마음은 좋지만, 오늘은 이미 곁에 있는 사람부터 챙겨 보면 더 큰 기쁨이 와요.',
+   '애쓰지 않아도 되는 날입니다. 오늘은 할 일 목록 하나쯤 과감히 내일로 미루세요.'],
+  /* 결과 1 · ☀️ 따뜻한 여유 */
+  ['가벼운 산책길이나 이동 중에 반가운 연락이 올 수 있어요. 먼저 안부를 건네도 좋습니다.',
+   '서두르지 않아도 제시간에 도착합니다. 따뜻한 차 한 잔 마시며 한 박자 쉬어 가세요.',
+   '큰 승부보다는 작은 시도가 잘 풀리는 날입니다. 미뤄 둔 취미나 맛집부터 가 보세요.',
+   '지친 하루 끝에 작은 선물이 기다리고 있어요. 집 가는 길에 좋아하는 간식 하나 챙기세요.'],
+  /* 결과 2 · ⚖️ 절묘한 균형 */
+  ['머리가 맑은 날이라 선택지가 보여요. 지킬 건 지키고, 하나만 과감히 던져 보세요.',
+   '흔들리지 않는 날입니다. 남의 속도 말고 내 보폭대로 가면 알아서 맞아떨어집니다.',
+   '직감과 계산이 딱 맞아떨어지는 타이밍이에요. 망설이던 일에 오늘 답을 내도 좋습니다.',
+   '무리해서 다 잡으려 하지 마세요. 꼭 필요한 한 가지만 붙들면 나머지는 저절로 풀립니다.'],
+  /* 결과 3 · ✨ 설레는 도약 */
+  ['오늘은 평소와 다른 길로 가 보세요. 낯선 선택지 너머에서 좋은 소식이 기다립니다.',
+   '겉으로는 조용해 보여도 물밑에선 판이 바뀌고 있어요. 준비해 둔 카드를 꺼낼 때입니다.',
+   '가슴이 먼저 반응한다면 그게 신호입니다. 오늘은 계산기보다 추진력을 믿어 보세요.',
+   '조금 피곤해도 기회는 오늘 지나갑니다. 완벽하게 말고, 일단 시작 버튼부터 눌러 보세요.'],
+  /* 결과 4 · 🔥 거침없는 행운 */
+  ['지금 쥔 패가 꽤 좋습니다. 눈치 보지 말고 원하는 걸 제일 먼저 요청해 보세요.',
+   '조용히 벼려 온 실력을 꺼낼 날입니다. 한 번 던진 승부수가 의외로 크게 돌아옵니다.',
+   '망설이면 아까운 날이에요. 오늘 내린 결정이 다음 계절의 흐름을 통째로 바꿉니다.',
+   '지쳤을 때 오히려 큰 한 방이 터지기도 합니다. 마지막 고비만 넘기면 판이 뒤집힙니다.']
 ];
 
 const COLORS = [
@@ -522,7 +546,7 @@ function compute(mood, person, choices){
   return { s, result:r, color:c, animal:a,
            happy:RESULTS[r].happy, lucky:RESULTS[r].lucky };
 }
-window.FORTUNE = { W, MOODS, PERSONS, QS, ORDER, RESULTS, COLORS, ANIMALS, compute };
+window.FORTUNE = { W, MOODS, PERSONS, QS, ORDER, RESULTS, COLORS, ANIMALS, FORTUNE_LINES, compute };
 
 /* ══════════════════════════════════════════════════════════════
    익명 이벤트 기록 (game_id: fortune) — 실패해도 화면은 막지 않는다
@@ -744,7 +768,8 @@ function renderResult(r){
   $("animal-key").textContent = ani.key;
   $("animal-mean").textContent = ani.mean;
 
-  $("fortune-line").textContent = res.line;
+  const moodIdx = (typeof state.mood === "number" && state.mood >= 0) ? state.mood : 0;
+  $("fortune-line").textContent = FORTUNE_LINES[r.result][moodIdx];
 
   if (!IS_LOCAL) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e){} }
 }
