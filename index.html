@@ -250,6 +250,21 @@ body.no-ads .ad-slot{display:none}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s!important;transition-duration:.001s!important}
 }
+
+/* ── 소개·해석 가이드 (결과 화면 아래) ─────────────────────────── */
+.guide{margin:22px 0 6px;padding:20px 18px 20px;border:1px solid rgba(185,167,214,.55);border-radius:18px;
+  background:rgba(255,255,255,.72);box-shadow:0 8px 20px -16px rgba(92,70,120,.6)}
+.guide-k{font-size:9.5px;letter-spacing:.3em;color:var(--lav-deep);font-weight:800;margin:0 0 8px}
+.guide h2{font-size:18px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0 0 11px;word-break:keep-all}
+.guide h3{font-size:13.5px;font-weight:800;color:var(--lucky-ink);margin:17px 0 7px;word-break:keep-all}
+.guide p{font-size:12.5px;line-height:1.8;color:var(--ink-soft);margin:0 0 9px;word-break:keep-all}
+.guide b{color:var(--ink);font-weight:700}
+.guide .guide-fine{font-size:11.5px;line-height:1.7;color:var(--ink-mute);border-top:1px dashed rgba(150,125,180,.45);padding-top:11px;margin:14px 0 0}
+@media (max-width:360px){
+  .guide{padding:17px 14px 16px}
+  .guide h2{font-size:16.5px}
+  .guide p{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -389,6 +404,22 @@ body.no-ads .ad-slot{display:none}
       <div class="ad-slot" aria-label="광고">
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6250048545024645" data-ad-slot="2565528432" data-ad-format="auto" data-full-width-responsive="true"></ins>
       </div>
+
+      <section class="guide" aria-labelledby="guideH">
+        <p class="guide-k">ABOUT THIS FORTUNE</p>
+        <h2 id="guideH">이 운세는 어떻게 나오나요?</h2>
+        <p>「나의 운세는?」은 꿈을 배경으로 한 2분짜리 운세 테스트입니다. 시작할 때 <b>기분 4가지</b> 중 하나를 고르면 행운의 색 8가지가, 지금 떠오르는 <b>사람 5가지</b> 중 하나를 고르면 동물 토템 7가지가 정해집니다.</p>
+
+        <h3>일곱 번의 선택, 다섯 가지 운세</h3>
+        <p>꿈속에서 일곱 번 고르는 두 갈래 선택지는 하나가 안정, 다른 하나가 도전입니다. 도전을 고를 때마다 1·2·2·2·3·3·4점이 더해져 합계 17점이 되고, 5·7·9·11점을 경계로 다섯 단계(온전한 행복 · 따뜻한 여유 · 절묘한 균형 · 설레는 도약 · 거침없는 행운)로 나뉩니다. 뒤쪽 선택에 큰 점수를 준 것은 꿈이 깊어질수록 그 선택이 오늘의 마음에 가깝다고 봤기 때문입니다.</p>
+        <p>기분 4 × 사람 5 × 선택 128가지 = <b>2,560가지</b> 조합이 나오고, 어느 조합도 빠지지 않도록 전수로 확인했습니다.</p>
+
+        <h3>결과를 읽는 법</h3>
+        <p>행복 게이지는 안정을 고른 비율, 행운 게이지는 도전을 고른 비율입니다. 100%와 0%는 좋고 나쁨이 아니라 오늘 마음이 어디로 기울었는지를 보여 주는 눈금입니다. 같은 조건이면 언제 해도 같은 결과가 나오고, 오늘의 한 줄 운세는 기분과 결과를 곱한 20가지 중 하나로 나옵니다.</p>
+        <p>테스트는 이름도 생일도 묻지 않고, 고른 답은 익명 통계로만 쌓입니다. 간직하고 싶은 결과는 결과 공유하기로 링크와 카드 이미지를 남겨 두세요.</p>
+        <p>행운의 색은 오늘 옷이나 소품에 하나 곁들이는 정도로, 동물 토템은 그 동물이 상징하는 말(평온과 공존, 끈기와 인내 등)을 한 번 떠올리는 정도로 쓰면 충분합니다.</p>
+        <p class="guide-fine">재미로 보는 운세입니다. 앞날을 예측하거나 결정을 대신하지 않습니다.</p>
+      </section>
 
       <footer class="site-foot">
         <nav aria-label="사이트 정보">
