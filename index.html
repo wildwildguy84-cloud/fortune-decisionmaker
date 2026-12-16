@@ -97,6 +97,18 @@ h1 .q{color:var(--lav-deep)}
 /* ── 변수 선택 (기분·사람) ───────────────────────────── */
 .step-line{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;color:var(--ink-mute)}
 .step-line i{flex:1;height:1px;background:linear-gradient(90deg,rgba(185,167,214,.7),rgba(185,167,214,0))}
+/* v1.1 · 이전 단계로 */
+.topline{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-height:30px}
+.backbtn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:-.01em;color:var(--ink-soft);
+  background:rgba(255,255,255,.82);border:1px solid rgba(185,167,214,.5);
+  box-shadow:0 4px 12px -10px rgba(92,70,120,.6);
+  transition:transform .14s ease,background .14s ease,color .14s ease}
+.backbtn:active{transform:scale(.97);background:#fff;color:var(--ink)}
+.backbtn:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.backbtn.qback{flex:0 0 auto;padding:5px 10px;font-size:11.5px}
+.opt.sel{border-color:var(--lav-deep);background:#fff;
+  box-shadow:0 0 0 2px rgba(165,105,189,.32),0 6px 16px -14px rgba(92,70,120,.7)}
 .pick-body{display:flex;flex-direction:column;justify-content:center;margin:auto 0;min-height:0}
 .pick-head{margin-top:26px}
 .pick-head h2{font-size:clamp(22px,6.2vw,26px);line-height:1.34;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
@@ -149,6 +161,10 @@ h1 .q{color:var(--lav-deep)}
 .tcard .lab{position:absolute;left:0;right:0;bottom:0;padding:11px 10px 13px;text-align:center;
   color:#FFF9F3;font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.01em;
   word-break:keep-all;text-shadow:0 1px 8px rgba(40,28,56,.6)}
+.tcard.chosen{box-shadow:0 0 0 3px #B48BD6,0 0 0 1px rgba(150,125,180,.2),0 20px 34px -22px rgba(78,58,104,.75)}
+.tcard.chosen::after{content:'✓';position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;
+  background:rgba(255,255,255,.94);color:#8A63B8;font-size:13px;font-weight:800;line-height:24px;text-align:center;
+  box-shadow:0 2px 8px rgba(70,50,96,.28)}
 .tcard.tapped{animation:tapOut .32s ease forwards}
 .qhint{flex:0 0 auto;text-align:center;font-size:11px;color:var(--ink-mute);letter-spacing:.04em;padding-bottom:2px}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
@@ -181,7 +197,13 @@ h1 .q{color:var(--lav-deep)}
 .gtrack .luckybar{background:linear-gradient(90deg,#F6D79A,#EFB95C)}
 .glegend{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--ink-soft)}
 .glegend b{font-size:13px;color:var(--ink);font-weight:800}
+.glegend b.zero{color:var(--ink-mute);font-weight:700}
 .glegend .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.glegend em{font-style:normal;margin-left:5px;font-size:11px;font-weight:700;color:var(--ink-mute);letter-spacing:-.01em}
+.gnote{margin-top:10px;padding:9px 11px;border-radius:12px;font-size:11.5px;line-height:1.68;
+  color:var(--ink-soft);word-break:keep-all;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--lucky) 10%,#fff),rgba(255,255,255,.55));
+  border:1px solid color-mix(in srgb,var(--lucky) 22%,transparent)}
 .sect{margin-top:19px;padding-top:17px;border-top:1px dashed rgba(120,100,150,.22)}
 .sect-h{font-size:10.5px;letter-spacing:.16em;color:var(--ink-mute);margin-bottom:10px}
 .color-row{display:flex;align-items:center;gap:12px}
@@ -205,11 +227,47 @@ h1 .q{color:var(--lav-deep)}
   border-color:color-mix(in srgb,var(--lucky) 30%,transparent)}
 .fortune .fh{font-size:10px;letter-spacing:.16em;color:var(--lucky-ink);opacity:.85;margin-bottom:6px}
 .fortune p{font-size:13.5px;line-height:1.72;color:var(--ink);word-break:keep-all;font-weight:600}
+
+/* ── 이 운세로 이어진 선택 (v1.1) ─────────────────────── */
+.picks{margin-top:17px;padding-top:15px;border-top:1px dashed rgba(120,100,150,.22)}
+.picks-t{font-size:10.5px;letter-spacing:.16em;color:var(--ink-mute);margin-bottom:6px}
+.picks-sub{font-size:11.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 6px;word-break:keep-all}
+.pk{display:flex;gap:9px;padding:9px 0;border-top:1px dashed rgba(120,100,150,.16)}
+.pk:first-of-type{border-top:0;padding-top:2px}
+.pk-no{flex:0 0 22px;height:22px;border-radius:50%;background:#EFE7F7;color:var(--lucky-ink);
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pk-b{flex:1 1 auto;min-width:0}
+.pk-t{font-size:10.5px;color:var(--ink-mute);line-height:1.45;word-break:keep-all}
+.pk-l{font-size:13px;font-weight:700;color:var(--ink);line-height:1.5;margin-top:2px;word-break:keep-all}
+.pk-w{font-size:10.5px;font-weight:700;color:var(--lucky-ink);margin-top:3px;opacity:.9;word-break:keep-all}
+.allpicks{margin-top:10px}
+.allpicks summary{cursor:pointer;list-style:none;font-size:12px;font-weight:800;color:var(--lucky-ink);
+  letter-spacing:.01em;padding:9px 0 2px;border-top:1px dashed rgba(120,100,150,.2)}
+.allpicks summary::-webkit-details-marker{display:none}
+.allpicks summary::marker{content:""}
+.allpicks summary::after{content:" ▾";color:var(--ink-mute);font-size:10px}
+.allpicks[open] summary::after{content:" ▴"}
+.allpicks summary:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.allpicks ol{list-style:none;margin:6px 0 0;padding:0}
+.allpicks li{display:flex;gap:8px;padding:6px 0;border-top:1px dashed rgba(120,100,150,.14);
+  font-size:12px;line-height:1.55;color:var(--ink-soft)}
+.allpicks li:first-child{border-top:0}
+.allpicks li .n{flex:0 0 16px;color:var(--ink-mute);font-weight:800;font-size:10.5px}
+.allpicks li .b{flex:1 1 auto;min-width:0;word-break:keep-all}
+.allpicks li .b b{color:var(--ink);font-weight:700}
+.allpicks li .b em{font-style:normal;font-size:10.5px;color:var(--ink-mute);white-space:nowrap}
+.allpicks li.sum{margin-top:4px;padding-top:8px;border-top:1px dashed rgba(120,100,150,.22);color:var(--ink)}
 .res-actions{display:flex;gap:9px;margin-top:16px}
 .res-actions .btn{padding:14px 12px;font-size:14.5px;border-radius:14px}
 .res-actions .btn.share{flex:1.35}
 .res-actions .btn.retry{flex:1;background:rgba(255,255,255,.85);color:var(--ink);
   border:1px solid rgba(185,167,214,.6);box-shadow:none}
+/* 복사가 끝내 막혔을 때만 나타나는 주소 상자 (v1.1) */
+.share-url{margin-top:10px}
+.share-url[hidden]{display:none}
+.share-url input{width:100%;padding:11px 12px;border-radius:12px;font-size:12px;
+  font-family:var(--font);color:var(--ink);background:rgba(255,255,255,.92);
+  border:1px solid rgba(185,167,214,.6);-webkit-user-select:text;user-select:text}
 .ad-slot{margin:16px 0 0;min-height:0}
 .ad-slot ins{display:block}
 .ad-slot ins[data-ad-status="unfilled"]{display:none!important}
@@ -252,8 +310,20 @@ body.no-ads .ad-slot{display:none}
 }
 
 /* ── 소개·해석 가이드 (결과 화면 아래) ─────────────────────────── */
-.guide{margin:22px 0 6px;padding:20px 18px 20px;border:1px solid rgba(185,167,214,.55);border-radius:18px;
-  background:rgba(255,255,255,.72);box-shadow:0 8px 20px -16px rgba(92,70,120,.6)}
+/* v1.1 · 결과 화면에서만, 버튼(요약)으로 펼치는 안내 */
+.guide-box{margin:22px 0 6px;border:1px solid rgba(185,167,214,.55);border-radius:18px;
+  background:rgba(255,255,255,.72);box-shadow:0 8px 20px -16px rgba(92,70,120,.6);overflow:hidden}
+.guide-toggle{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;
+  padding:15px 16px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.45;
+  -webkit-tap-highlight-color:transparent}
+.guide-toggle::-webkit-details-marker{display:none}
+.guide-toggle::marker{content:""}
+.guide-toggle::after{content:"▾";margin-left:auto;font-size:11px;color:var(--lav-deep);transition:transform .2s}
+.guide-box[open] .guide-toggle::after{transform:rotate(180deg)}
+.guide-box[open] .guide-toggle{border-bottom:1px dashed rgba(150,125,180,.45)}
+.guide-toggle:active{background:rgba(247,242,250,.92)}
+.guide-toggle:focus-visible{outline:2px solid var(--lav);outline-offset:-3px}
+.guide{padding:14px 18px 20px}
 .guide-k{font-size:9.5px;letter-spacing:.3em;color:var(--lav-deep);font-weight:800;margin:0 0 8px}
 .guide h2{font-size:18px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0 0 11px;word-break:keep-all}
 .guide h3{font-size:13.5px;font-weight:800;color:var(--lucky-ink);margin:17px 0 7px;word-break:keep-all}
@@ -261,9 +331,12 @@ body.no-ads .ad-slot{display:none}
 .guide b{color:var(--ink);font-weight:700}
 .guide .guide-fine{font-size:11.5px;line-height:1.7;color:var(--ink-mute);border-top:1px dashed rgba(150,125,180,.45);padding-top:11px;margin:14px 0 0}
 @media (max-width:360px){
-  .guide{padding:17px 14px 16px}
+  .guide{padding:12px 14px 16px}
+  .guide-toggle{padding:13px 14px;font-size:12.5px}
   .guide h2{font-size:16.5px}
   .guide p{font-size:12px}
+  .glegend em{font-size:10.5px}
+  .gnote{font-size:11px}
 }
 </style>
 </head>
@@ -294,6 +367,7 @@ body.no-ads .ad-slot{display:none}
 <section class="screen" id="s-mood" aria-label="지금의 기분">
   <div class="col"><div class="glow g1"></div><div class="glow g3"></div>
     <div class="pad">
+      <div class="topline"><button class="backbtn" id="back-mood" type="button" aria-label="표지로 돌아가기">← 이전</button></div>
       <div class="step-line">BEFORE THE DREAM <i></i> 1 / 2</div>
       <div class="pick-body">
         <div class="pick-head">
@@ -310,6 +384,7 @@ body.no-ads .ad-slot{display:none}
 <section class="screen" id="s-person" aria-label="떠오르는 사람">
   <div class="col"><div class="glow g2"></div><div class="glow g3"></div>
     <div class="pad">
+      <div class="topline"><button class="backbtn" id="back-person" type="button" aria-label="기분 고르기로 돌아가기">← 이전</button></div>
       <div class="step-line">BEFORE THE DREAM <i></i> 2 / 2</div>
       <div class="pick-body">
         <div class="pick-head">
@@ -329,6 +404,7 @@ body.no-ads .ad-slot{display:none}
     <div class="qveil"></div>
     <div class="qwrap">
       <div class="qtop">
+        <button class="backbtn qback" id="qback" type="button">← 이전</button>
         <div class="seg" id="qseg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="qcount" id="qcount">1 / 7</div>
       </div>
@@ -352,9 +428,10 @@ body.no-ads .ad-slot{display:none}
         <div class="gauge">
           <div class="gtrack"><i class="happy" id="bar-happy"></i><i class="luckybar" id="bar-lucky"></i></div>
           <div class="glegend">
-            <span><i class="dot" style="background:#8FCBB9"></i>행복 <b id="pct-happy">0%</b></span>
-            <span><i class="dot" style="background:#EFB95C"></i>행운 <b id="pct-lucky">0%</b></span>
+            <span><i class="dot" style="background:#8FCBB9"></i>행복 <b id="pct-happy">0%</b><em id="word-happy"></em></span>
+            <span><i class="dot" style="background:#EFB95C"></i>행운 <b id="pct-lucky">0%</b><em id="word-lucky"></em></span>
           </div>
+          <p class="gnote" id="gauge-note"></p>
         </div>
         <div class="sect">
           <div class="sect-h">오늘의 행운의 색</div>
@@ -374,11 +451,24 @@ body.no-ads .ad-slot{display:none}
           <div class="fh">오늘의 한 줄 운세</div>
           <p id="fortune-line"></p>
         </div>
+
+        <div class="picks">
+          <div class="picks-t">이 운세로 이어진 선택</div>
+          <p class="picks-sub" id="picks-sub">오늘의 결말과 색·토템을 데려온 순간들이에요.</p>
+          <div id="why-list"></div>
+          <details class="allpicks" id="allpicks">
+            <summary>내가 고른 선택 전체 보기</summary>
+            <ol id="allpicks-list"></ol>
+          </details>
+        </div>
       </article>
 
       <div class="res-actions">
         <button class="btn share" id="btn-share">결과 공유하기</button>
         <button class="btn retry" id="btn-retry">다시 꾸기</button>
+      </div>
+      <div class="share-url" id="share-url" hidden>
+        <input id="share-url-input" type="text" readonly aria-label="공유 주소">
       </div>
 
       <div class="cross">
@@ -405,9 +495,11 @@ body.no-ads .ad-slot{display:none}
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6250048545024645" data-ad-slot="2565528432" data-ad-format="auto" data-full-width-responsive="true"></ins>
       </div>
 
+      <details class="guide-box" id="guideBox">
+        <summary class="guide-toggle"><span aria-hidden="true">📖</span> 이 운세는 어떻게 나오나요?</summary>
       <section class="guide" aria-labelledby="guideH">
         <p class="guide-k">ABOUT THIS FORTUNE</p>
-        <h2 id="guideH">이 운세는 어떻게 나오나요?</h2>
+        <h2 id="guideH">이 운세가 나오는 방식</h2>
         <p>「나의 운세는?」은 꿈을 배경으로 한 2분짜리 운세 테스트입니다. 시작할 때 <b>기분 4가지</b> 중 하나를 고르면 행운의 색 8가지가, 지금 떠오르는 <b>사람 5가지</b> 중 하나를 고르면 동물 토템 7가지가 정해집니다.</p>
 
         <h3>일곱 번의 선택, 다섯 가지 운세</h3>
@@ -415,11 +507,13 @@ body.no-ads .ad-slot{display:none}
         <p>기분 4 × 사람 5 × 선택 128가지 = <b>2,560가지</b> 조합이 나오고, 어느 조합도 빠지지 않도록 전수로 확인했습니다.</p>
 
         <h3>결과를 읽는 법</h3>
-        <p>행복 게이지는 안정을 고른 비율, 행운 게이지는 도전을 고른 비율입니다. 100%와 0%는 좋고 나쁨이 아니라 오늘 마음이 어디로 기울었는지를 보여 주는 눈금입니다. 같은 조건이면 언제 해도 같은 결과가 나오고, 오늘의 한 줄 운세는 기분과 결과를 곱한 20가지 중 하나로 나옵니다.</p>
+        <p>행복 게이지는 안정을 고른 비율, 행운 게이지는 도전을 고른 비율입니다. 비율 옆의 말(가득 · 넉넉 · 반반 · 살짝 · 잠시 쉼)과 게이지 아래 한 줄은 그 숫자를 말로 풀어 쓴 것으로, 100%와 0%는 좋고 나쁨이 아니라 오늘 마음이 어디로 기울었는지를 보여 주는 눈금입니다. 같은 조건이면 언제 해도 같은 결과가 나오고, 오늘의 한 줄 운세는 기분과 결과를 곱한 20가지 중 하나로 나옵니다.</p>
+        <p>결과 카드 위쪽의 <b>이 운세로 이어진 선택</b>은 오늘의 결말을 가장 크게 움직인 선택 두 개와, 행운의 색·동물 토템을 정한 기분·사람을 짚어 줍니다. 아래 <b>내가 고른 선택 전체 보기</b>를 펴면 일곱 번의 선택과 각각의 점수를 모두 볼 수 있습니다. 꿈속 화면에서는 왼쪽 위 <b>← 이전</b>으로 돌아가 다시 고를 수 있고, 다시 고르면 뒤쪽 문항은 새로 고르게 됩니다.</p>
         <p>테스트는 이름도 생일도 묻지 않고, 고른 답은 익명 통계로만 쌓입니다. 간직하고 싶은 결과는 결과 공유하기로 링크와 카드 이미지를 남겨 두세요.</p>
         <p>행운의 색은 오늘 옷이나 소품에 하나 곁들이는 정도로, 동물 토템은 그 동물이 상징하는 말(평온과 공존, 끈기와 인내 등)을 한 번 떠올리는 정도로 쓰면 충분합니다.</p>
         <p class="guide-fine">재미로 보는 운세입니다. 앞날을 예측하거나 결정을 대신하지 않습니다.</p>
       </section>
+      </details>
 
       <footer class="site-foot">
         <nav aria-label="사이트 정보">
@@ -469,9 +563,9 @@ const QS = [
     a:{ label:'5성급 호텔', art:'card-q1-a' }, b:{ label:'대자연 캠핑', art:'card-q1-b' } },
   { bg:'bg-q2', text:'산책하다 처음 보는 골목에 들어섰습니다.\n어느 쪽으로 걸을까요?',
     a:{ label:'향기로운 동네 카페', art:'card-q2-a' }, b:{ label:'간판 없는 비밀 문', art:'card-q2-b' } },
-  { bg:'bg-q3', text:'벤치에 앉아 있는데 발치에\n작은 상자가 떨어졌습니다.',
+  { bg:'bg-q3', text:'벤치에 앉아 있는데 발치에\n작은 상자가 떨어졌습니다. 어떻게 할까요?',
     a:{ label:'주인을 기다려 본다', art:'card-q3-a' }, b:{ label:'망설임 없이 열어 본다', art:'card-q3-b' } },
-  { bg:'bg-q4', text:'앞서가던 누군가가 뒤돌아보며\n말을 겁니다.',
+  { bg:'bg-q4', text:'앞서가던 누군가가 뒤돌아보며\n말을 겁니다. 어떻게 할까요?',
     a:{ label:'혼자만의 시간 즐기기', art:'card-q4-a' }, b:{ label:'함께 걷자고 제안하기', art:'card-q4-b' } },
   { bg:'bg-q5', text:'맑던 하늘에서 갑자기\n비가 쏟아집니다. 어떻게 피할까요?',
     a:{ label:'처마 밑에서 기다리기', art:'card-q5-a' }, b:{ label:'비 맞으며 언덕 위로 뛰기', art:'card-q5-b' } },
@@ -499,8 +593,7 @@ const RESULTS = [
     happy:0, lucky:100 }
 ];
 
-/* 오늘의 한 줄 운세 — 결과 5종 × 기분 4종(0:상쾌함, 1:평온함, 2:두근거림, 3:조금 지침) = 20종 */
-const FORTUNE_LINES = [
+/* 오늘의 한 줄 운세 — 결과 5종 × 기분 4종(0:상쾌함, 1:평온함, 2:두근거림, 3:조금 지침) = 20종 */const FORTUNE_LINES = [
   /* 결과 0 · 🌿 온전한 행복 */
   ['컨디션 좋은 날엔 괜히 새 판 벌이지 마세요. 지금 가진 것만 잘 굴려도 충분합니다.',
    '아무 일도 안 생기는 평범한 하루가 실은 제일 큰 복입니다. 오늘은 그저 편히 쉬세요.',
@@ -526,6 +619,31 @@ const FORTUNE_LINES = [
    '조용히 벼려 온 실력을 꺼낼 날입니다. 한 번 던진 승부수가 의외로 크게 돌아옵니다.',
    '망설이면 아까운 날이에요. 오늘 내린 결정이 다음 계절의 흐름을 통째로 바꿉니다.',
    '지쳤을 때 오히려 큰 한 방이 터지기도 합니다. 마지막 고비만 넘기면 판이 뒤집힙니다.']
+];
+
+/* v1.1 · 비율을 말로 풀어 주는 한 마디 — 0%·100%가 차갑게 읽히지 않도록 */
+const BALANCE = [
+  { h:'가득',    l:'잠시 쉼', share:'행복 가득, 행운은 잠시 쉼',
+    note:'오늘은 이미 가진 것 안에서 행복이 가득 찬 날이에요. 행운은 잠시 뒤로 물러나 있어요.' },
+  { h:'넉넉',    l:'살짝',    share:'행복 넉넉, 행운 살짝',
+    note:'편안한 쪽에 마음이 조금 더 머물러 있어요. 작은 행운이 곁을 스치는 날입니다.' },
+  { h:'반반',    l:'반반',    share:'행복과 행운 반반',
+    note:'행복과 행운이 반씩, 어느 쪽으로도 치우치지 않은 날이에요.' },
+  { h:'살짝',    l:'넉넉',    share:'행운 넉넉, 행복 살짝',
+    note:'새로운 쪽으로 마음이 기울었어요. 지킬 것은 지키며 나아가는 날입니다.' },
+  { h:'잠시 쉼', l:'가득',    share:'행운 가득, 행복은 잠시 쉼',
+    note:'도전 쪽으로 마음이 활짝 열려 있어요. 오늘은 행운이 크게 불어옵니다.' }
+];
+
+/* v1.1 · 고른 선택을 한 줄로 설명하는 말 */
+const Q_REASON = [
+  ['편안함을 먼저 챙긴 선택', '낯선 곳으로 먼저 걸어간 선택'],
+  ['익숙한 향을 따라간 선택', '간판 없는 문을 두드린 선택'],
+  ['누군가를 먼저 믿어 본 선택', '호기심을 먼저 꺼낸 선택'],
+  ['혼자의 리듬을 지킨 선택', '먼저 손을 내민 선택'],
+  ['비가 그치길 기다린 선택', '비를 맞고도 달려간 선택'],
+  ['노을을 끝까지 본 선택', '배를 직접 저어 본 선택'],
+  ['포근함을 챙긴 마지막 선택', '나침반을 챙긴 마지막 선택']
 ];
 
 const COLORS = [
@@ -639,6 +757,13 @@ function track(eventType, extra){
 const $ = function(id){ return document.getElementById(id); };
 const state = { mood:null, person:null, qi:0, s:0, picks:[] };
 
+/* v1.1 · 점수는 항상 picks에서 다시 계산한다 (이전으로 돌아갔다 와도 어긋나지 않게) */
+function sumPicks(){
+  let s = 0;
+  for (let i = 0; i < W.length; i++) if (state.picks[i] === 'b') s += W[i];
+  return s;
+}
+
 function show(id){
   const cur = document.querySelector(".screen.on");
   if (cur && cur.id === id) return;
@@ -659,6 +784,7 @@ MOODS.forEach(function(m, i){
   b.addEventListener("click", function(){
     state.mood = i;
     track("mood_select", { question_id:"mood", choice_text:m.label });
+    refreshSel();
     show("s-person");
   });
   $("mood-opts").appendChild(b);
@@ -671,9 +797,12 @@ PERSONS.forEach(function(p, i){
     '<span class="tx"><b>' + p.label + '</b><span>' + p.note + '</span></span>' +
     '<span class="go" aria-hidden="true">›</span>';
   b.addEventListener("click", function(){
+    const again = (state.person === i && state.picks.length > 0);
     state.person = i;
     track("person_select", { question_id:"person", choice_text:p.label });
-    state.qi = 0; state.s = 0; state.picks = [];
+    /* 다른 사람을 골랐으면 꿈 선택은 처음부터, 같은 사람이면 고른 곳부터 이어서 */
+    if (!again){ state.qi = 0; state.s = 0; state.picks = []; }
+    refreshSel();
     renderQ();
     show("s-quiz");
   });
@@ -683,6 +812,38 @@ PERSONS.forEach(function(p, i){
 $("btn-start").addEventListener("click", function(){
   track("start");
   show("s-mood");
+});
+
+/* v1.1 · 기분·사람 화면에서 지금 고른 값 표시 */
+function refreshSel(){
+  const lists = [["mood-opts", "mood", state.mood], ["person-opts", "person", state.person]];
+  lists.forEach(function(pair){
+    const box = $(pair[0]);
+    if (!box) return;
+    const btns = box.children;
+    for (let i = 0; i < btns.length; i++){
+      const on = (state[pair[1]] === i);
+      btns[i].classList.toggle("sel", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  });
+}
+
+/* v1.1 · 이전 단계로 (표지 ← 기분 ← 사람 ← 꿈 1 ← … ← 꿈 7) */
+function goBack(){
+  if (busy) return;
+  const cur = document.querySelector(".screen.on");
+  if (!cur) return;
+  if (cur.id === "s-quiz"){
+    if (state.qi > 0){ state.qi -= 1; renderQ(); return; }
+    refreshSel(); show("s-person"); return;
+  }
+  if (cur.id === "s-person"){ refreshSel(); show("s-mood"); return; }
+  if (cur.id === "s-mood"){ refreshSel(); show("s-intro"); return; }
+}
+["back-mood", "back-person", "qback"].forEach(function(id){
+  const b = $(id);
+  if (b) b.addEventListener("click", goBack);
 });
 
 /* 이미지 미리 받기 (현재·다음 문항) */
@@ -727,6 +888,7 @@ function renderQ(){
     b.innerHTML = '<img src="assets/' + o.art + '.webp" alt="' + o.label + ' 타로카드" width="560" height="840">' +
       '<span class="veil"></span>' +
       '<span class="lab">' + o.label + '</span>';
+    if (state.picks[i] === side) { b.classList.add("chosen"); b.setAttribute("aria-pressed", "true"); }
     b.addEventListener("click", function(){ pick(side, b); });
     box.appendChild(b);
   });
@@ -741,7 +903,9 @@ function pick(side, el){
   const i = state.qi;
   const q = QS[i];
   state.picks[i] = side;
-  if (side === "b") state.s += W[i];
+  /* 뒤로 돌아와 다시 골랐을 때, 뒤쪽 문항의 예전 선택은 버린다 */
+  for (let k = i + 1; k < W.length; k++) state.picks[k] = null;
+  state.s = sumPicks();
   track("answer", { question_id:"q" + (i + 1), question_text:q.text.replace(/\n/g, " "),
                     choice_text:q[side].label, result_key:side });
 
@@ -778,8 +942,14 @@ function renderResult(r){
   $("res-eyebrow").textContent = "YOUR DREAM FORTUNE · " + (state.mood !== null ? MOODS[state.mood].label : "");
   $("res-tagline").textContent = res.tagline;
 
+  const bal = BALANCE[r.result];
   $("pct-happy").textContent = res.happy + "%";
+  $("pct-happy").classList.toggle("zero", res.happy === 0);
+  $("word-happy").textContent = bal.h;
   $("pct-lucky").textContent = res.lucky + "%";
+  $("pct-lucky").classList.toggle("zero", res.lucky === 0);
+  $("word-lucky").textContent = bal.l;
+  $("gauge-note").textContent = bal.note;
   const bh = $("bar-happy"), bl = $("bar-lucky");
   bh.style.width = "0%"; bl.style.width = "0%";
   requestAnimationFrame(function(){
@@ -802,12 +972,73 @@ function renderResult(r){
   const moodIdx = (typeof state.mood === "number" && state.mood >= 0) ? state.mood : 0;
   $("fortune-line").textContent = FORTUNE_LINES[r.result][moodIdx];
 
+  renderAttribution(r);
+
   if (!IS_LOCAL) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e){} }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   v1.1 · 이 운세로 이어진 선택 — 큰 가중치부터 최대 3개 + 전체 보기
+   ══════════════════════════════════════════════════════════════ */
+function attributionPicks(r){
+  /* 결과의 방향 — 행운 쪽(④⑤)은 도전, 행복 쪽(①②)은 안정, 균형(③)은 가중치만 */
+  const dir = (r.result >= 3) ? "b" : (r.result <= 1 ? "a" : null);
+  const cands = [];
+  for (let i = 0; i < QS.length; i++){
+    const side = state.picks[i];
+    if (side !== "a" && side !== "b") continue;
+    cands.push({ i:i, side:side, w:W[i], toward: dir ? (side === dir) : true });
+  }
+  cands.sort(function(a, b){
+    if (a.toward !== b.toward) return a.toward ? -1 : 1;
+    if (a.w !== b.w) return b.w - a.w;
+    return b.i - a.i;
+  });
+  return cands.slice(0, 2);
+}
+
+function renderAttribution(r){
+  const col = COLORS[r.color], ani = ANIMALS[r.animal];
+  const rows = attributionPicks(r).map(function(o){
+    const opt = QS[o.i][o.side];
+    return '<div class="pk"><span class="pk-no">' + (o.i + 1) + '</span><div class="pk-b">' +
+      '<div class="pk-t">' + DREAM_ORD[o.i] + ' · ' + opt.label + '</div>' +
+      '<div class="pk-l">' + Q_REASON[o.i][o.side === "a" ? 0 : 1] + '</div>' +
+      '<div class="pk-w">' + (o.side === "b" ? "행운" : "행복") + ' +' + o.w + '점</div>' +
+      '</div></div>';
+  });
+  rows.push('<div class="pk"><span class="pk-no" aria-hidden="true">✦</span><div class="pk-b">' +
+    '<div class="pk-t">기분 · ' + MOODS[state.mood].label + ' + 사람 · ' + PERSONS[state.person].label + '</div>' +
+    '<div class="pk-l">행운의 색과 토템이 여기서 정해졌어요</div>' +
+    '<div class="pk-w">' + col.name + ' · ' + ani.name + '</div>' +
+    '</div></div>');
+  $("why-list").innerHTML = rows.join("");
+
+  const items = [];
+  items.push('<li><span class="n" aria-hidden="true">·</span><span class="b"><b>기분</b> · ' +
+    MOODS[state.mood].label + ' <em>· 행운의 색</em></span></li>');
+  items.push('<li><span class="n" aria-hidden="true">·</span><span class="b"><b>사람</b> · ' +
+    PERSONS[state.person].label + ' <em>· 토템</em></span></li>');
+  let s = 0;
+  for (let i = 0; i < QS.length; i++){
+    const side = state.picks[i];
+    if (side !== "a" && side !== "b") continue;
+    if (side === "b") s += W[i];
+    items.push('<li><span class="n">' + (i + 1) + '</span><span class="b"><b>' + DREAM_ORD[i] + '</b> · ' +
+      QS[i][side].label + ' <em>· ' + (side === "b" ? "행운" : "행복") + ' +' + W[i] + '</em></span></li>');
+  }
+  items.push('<li class="sum"><span class="n" aria-hidden="true"></span><span class="b">도전 합계 <b>' + s +
+    '점</b> / 17점 · ' + RESULTS[r.result].name + '</span></li>');
+  $("allpicks-list").innerHTML = items.join("");
+  $("allpicks").open = false;
 }
 
 /* 다시 꾸기 */
 $("btn-retry").addEventListener("click", function(){
   state.mood = null; state.person = null; state.qi = 0; state.s = 0; state.picks = [];
+  refreshSel();
+  const su = $("share-url"); if (su) su.hidden = true;
+  const ab = $("allpicks"); if (ab) ab.open = false;
   track("restart");
   show("s-intro");
 });
@@ -821,12 +1052,60 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2000);
 }
-const SHARE_TOAST_COPIED = "결과를 복사했어요. 붙여넣어 공유해 보세요";
-let shareBusy = false;
+const SHARE_TOAST_COPIED = "링크를 복사했어요!";
+const SHARE_TOAST_FAIL = "아래 주소를 길게 눌러 복사해 주세요";
+
+/* v1.1 · 최신 클립보드 API가 막히면 textarea+execCommand 로 한 번 더 */
+function legacyCopy(value){
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = value;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;" +
+      "user-select:text;-webkit-user-select:text;z-index:-1;";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, value.length); } catch(e){}
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e){ return false; }
+}
+function copyText(value){
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+    try {
+      return navigator.clipboard.writeText(value).then(
+        function(){ return true; },
+        function(){ return legacyCopy(value); }
+      );
+    } catch(e){}
+  }
+  return Promise.resolve(legacyCopy(value));
+}
+function showShareUrl(url){
+  const box = $("share-url"), input = $("share-url-input");
+  if (!box || !input) return;
+  input.value = url;
+  box.hidden = false;
+  try { input.focus(); input.select(); } catch(e){}
+}
+function afterCopy(ok, url){
+  if (ok){ toast(SHARE_TOAST_COPIED); return; }
+  showShareUrl(url);
+  toast(SHARE_TOAST_FAIL);
+}
+/* OS 공유 창은 터치 기기에서만 — 데스크톱 크롬은 API가 있어도 창이 뜨지 않는 경우가 많다 */
+function canNativeShare(){
+  if (!navigator.share) return false;
+  try { return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); } catch(e){ return false; }
+}
+
 $("btn-share").addEventListener("click", function(){
-  if (shareBusy) return;
   const r = compute(state.mood, state.person, state.picks);
-  const res = RESULTS[r.result], col = COLORS[r.color], ani = ANIMALS[r.animal];
+  const res = RESULTS[r.result], col = COLORS[r.color], ani = ANIMALS[r.animal], bal = BALANCE[r.result];
+  /* 결과별 OG 썸네일이 붙은 정적 주소 — 클릭하면 첫 화면으로 넘어간다 */
+  const url = sharePageUrl(r);
 
   /* 공유 창이 뜨기 전에 기록한다 (공유 창이 페이지를 가려도 keepalive로 전송됨) */
   track("share", {
@@ -834,54 +1113,34 @@ $("btn-share").addEventListener("click", function(){
     choice_text: res.name + " / " + col.name + " / " + ani.name,
     result_key:"r" + (r.result + 1),
     meta:{ result: res.name, animal: ani.name, color: col.name,
-           share_url: sharePageUrl(r) }
+           share_url: url }
   });
 
   /* 공유 문구 — navigator.share는 title과 text를 이어 붙이므로 제목 줄을 text에 넣지 않는다 */
   const body = "오늘 밤 꿈이 건네준 나의 운세:\n" +
-    "• " + res.em + " " + res.name + " (행운 " + res.lucky + "% · 행복 " + res.happy + "%)\n" +
+    "• " + res.em + " " + res.name + " (" + bal.share + ")\n" +
     "• 🎨 행운의 색: " + col.name + "\n" +
     "• 🐾 행운의 동물 토템: " + ani.name + "\n\n" +
     "너의 오늘 밤 꿈 운세와 토템은 뭐야?";
   const header = "[나의 운세는? ✨]\n";
-  /* 결과별 OG 썸네일이 붙은 정적 주소 — 클릭하면 첫 화면으로 넘어간다 */
-  const url = sharePageUrl(r);
+  const full = header + body + "\n" + url;
 
-  /* 클립보드 복사 — 최신 API 실패·미지원이면 textarea 방식으로 한 번 더 시도 */
-  const legacyCopy = function(value){
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = value; ta.setAttribute("readonly", "");
-      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      toast(ok ? SHARE_TOAST_COPIED : "주소창의 링크를 복사해 주세요");
-    } catch(e){ toast("주소창의 링크를 복사해 주세요"); }
-  };
-  const copyFallback = function(){
-    const value = header + body + "\n" + url;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(function(){ toast(SHARE_TOAST_COPIED); },
-        function(){ legacyCopy(value); });
-    } else { legacyCopy(value); }
-  };
+  const su = $("share-url"); if (su) su.hidden = true;
 
-  if (!navigator.share) { copyFallback(); return; }
-
-  /* 공유 창: 성공·취소는 그대로 두고, 그 밖의 실패(권한·미지원)는 복사로 넘긴다 */
-  shareBusy = true;
-  let p;
-  try {
-    p = navigator.share({ title:"나의 운세는?", text:body, url:url });
-  } catch(e){ shareBusy = false; copyFallback(); return; }
-  Promise.resolve(p).then(function(){
-    shareBusy = false;
-  }, function(err){
-    shareBusy = false;
-    if (err && err.name === "AbortError") return;
-    copyFallback();
-  });
+  if (canNativeShare()){
+    let p = null;
+    try { p = navigator.share({ title:"나의 운세는?", text:body, url:url }); } catch(e){ p = null; }
+    if (p && typeof p.then === "function"){
+      p.then(function(){}, function(err){
+        const name = (err && err.name) ? err.name : "";
+        if (name === "AbortError") return;   /* 사용자가 공유 창을 닫은 경우 */
+        copyText(full).then(function(ok){ afterCopy(ok, url); });
+      });
+      return;
+    }
+  }
+  /* 클립보드 복사 경로 (PC 크롬 포함) — 성공이든 최종 실패든 반드시 알려 준다 */
+  copyText(full).then(function(ok){ afterCopy(ok, url); });
 });
 
 /* 공유 주소 — 결과·토템별 정적 페이지(OG 썸네일 전용) */

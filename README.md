@@ -83,6 +83,24 @@ Chromium 실행에 `libnspr4` 등이 없어 막히면:
 export LD_LIBRARY_PATH=/workspace/work/libs/usr/lib/x86_64-linux-gnu:/workspace/work/libs/root/usr/lib/x86_64-linux-gnu:/workspace/tmp/deb/x/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
 ```
 
+## v1.1 (2026-12-16) — 드림보트 히든게임 리뷰 반영
+
+1. **비율 표현**: 게이지 옆에 `가득 · 넉넉 · 반반 · 살짝 · 잠시 쉼` 말을 붙이고, 게이지 아래
+   `#gauge-note`에 그날 마음을 풀어 쓴 한 줄을 넣었다(`BALANCE[5]`). `0%`는 흐린 톤(`.zero`)으로
+   낮춰 차갑게 도드라지지 않게 했다. 공유 문구도 `행운 100% · 행복 0%` 대신
+   `행운 가득, 행복은 잠시 쉼`처럼 말로 쓴다.
+2. **3·4번째 꿈 문장**: 마침표로 끝나던 두 문장을 다른 문항과 같은 `… 어떻게 할까요?` 호흡으로 맞췄다.
+3. **`← 이전` 버튼**: 기분·사람 화면과 꿈 1~7 화면 왼쪽 위에 넣었다(`#back-mood` · `#back-person` ·
+   `#qback`). 점수는 누적 변수 대신 `sumPicks()`가 `state.picks`에서 매번 다시 계산하고, 다시 고른
+   문항 뒤쪽의 예전 선택은 버린다. 돌아간 문항에는 이전에 고른 카드가 `.chosen`으로 표시된다.
+4. **결과 화면 '이 운세로 이어진 선택'**: 결과 방향과 맞는 가중치 큰 선택 2개 + 기분·사람 조합
+   (행운의 색·토템 결정)을 짚고, `<details id="allpicks">`로 기분·사람·7문항·도전 합계 전체를 편다.
+5. **가이드 접기**: 결과 화면 아래 안내를 `<details class="guide-box">`로 감싸 기본은 접힌 버튼
+   하나로 두었다(정적 텍스트는 그대로 HTML에 있음). 표지·질문 화면에는 나오지 않는다.
+
+검수: `tests/v11_test.py` (PC 1280×900 · 390×844 · 360×800 실플레이, 이전 왕복 점수 정합성,
+PC 공유 클립보드+토스트, 전체 보기·가이드 펼침, 가로 넘침 0, 콘솔 에러 0).
+
 ## 추적 / 수익화
 
 | 도구 | 값 | 비고 |
@@ -97,8 +115,12 @@ export LD_LIBRARY_PATH=/workspace/work/libs/usr/lib/x86_64-linux-gnu:/workspace/
 
 `share`(버튼 클릭)는 공유 창을 열기 전에 기록한다. `result_key` = `r1`~`r5`,
 `choice_text` = `결과명 / 색 이름 / 동물 이름`, `meta` = `{result, color, animal, share_url}`.
-`navigator.share` 성공·취소(AbortError)는 그대로 두고, 그 밖의 실패와 API 미지원은
-클립보드 복사(`execCommand` 폴백 포함) + 토스트로 넘긴다.
+v1.1부터 OS 공유 창은 터치 기기(`pointer: coarse`)에서만 띄운다. 데스크톱(PC 크롬)은
+`navigator.share`가 있어도 OS 공유 창이 뜨지 않는 경우가 많아, 처음부터 클립보드 복사
+(`navigator.clipboard` → `execCommand` 폴백)로 가고 `링크를 복사했어요!` 토스트를 띄운다.
+터치 기기에서 공유가 실패(성공·AbortError 제외)해도 같은 복사 경로로 넘어가며, 복사가
+끝내 막히면 결과 링크를 주소 상자(`#share-url`)에 보여 준다. 어느 경우에도 버튼이
+무반응으로 끝나지 않는다.
 
 공유 문구는 OS가 `title`과 `text`를 이어 붙이기 때문에 `text`에 제목 줄을 넣지 않는다
 (`title: "나의 운세는?"`, `text`는 `오늘 밤 꿈이 건네준 나의 운세:` 로 시작).
